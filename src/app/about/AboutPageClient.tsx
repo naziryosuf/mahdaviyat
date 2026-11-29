@@ -34,16 +34,16 @@ export const ABOUT_MISSION_TEXT = 'مجلۀ «ایدئولوژی مهدویت» 
 
 export const ABOUT_PILLARS: AboutPillar[] = [
   {
-    title: '۱. ارتقای بصیرت شناختی',
-    description: 'توانمندسازی ذهن جامعه برای تحلیل مستقل اخبار، مقابله با جنگ شناختی رسانه‌های سلطه و بازشناسی حق از باطل.'
+    title: 'دیدگاه ما:',
+    description: 'توانمندسازی ذهن جامعه برای تحلیل مستقل، مقابله با جنگ شناختی رسانه‌های سلطه، بیداری معنوی و بازشناسی حق از باطل.'
   },
   {
-    title: '۲. نقد مستدل مکاتب بشری',
+    title: 'ماموریت و هدف:',
     description: 'بررسی و نقد علمی مکاتب الحادی و ماده‌گرای غرب، و اثبات کارآمدی جهان‌بینی اسلام و فرهنگ مهدوی.'
   },
   {
-    title: '۳. تحکیم اخوت و بیداری',
-    description: 'تقویت همدلی، وحدت کلمه و ایجاد بیداری معنوی میان جوانان و نخبگان سراسر افغانستان و جهان.'
+    title: 'ماموریت ما:',
+    description: 'تقویت همدلی، وحدت کلمه، نشر اندیشه‌های اصیل و ایجاد بیداری معنوی میان جوانان و نخبگان سراسر جهان.'
   }
 ];
 
@@ -118,9 +118,6 @@ function AboutContent() {
       {/* Hero Mission Section */}
       <section className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-8 sm:p-12 shadow-xl space-y-6 modern-card">
         <div className="max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full teal-badge text-xs font-bold shadow-sm">
-            <span>رسالت و چشم‌انداز راهبردی</span>
-          </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-[var(--text-primary)] font-serif-persian leading-tight">
             درباره مجله <span className="teal-gradient-text">ایدئولوژی مهدویت</span>
           </h1>
@@ -171,12 +168,12 @@ function AboutContent() {
 
       {/* Team Members List */}
       <section className="space-y-8">
-        <div className="text-center space-y-2 max-w-2xl mx-auto">
+        <div className="text-center space-y-2 max-w-3xl mx-auto">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] font-serif-persian">
             نویسندگان و پدیدآورندگان مجله
           </h2>
-          <p className="text-xs sm:text-sm text-[var(--text-secondary)] font-serif-persian">
-            جمعی از استادان، پژوهشگران و نویسندگان داوطلب افغانستان از نقاط مختلف جهان. جهت مشاهده بیوگرافی و تمام آثار روی هر کادر کلیک کنید.
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)] font-serif-persian leading-relaxed">
+            جهت مشاهده بیوگرافی اعضای کلیدی و همکاران ما و آثار منتشره اعضای کلیدی و همکار در نقاط مختلف جهان
           </p>
         </div>
 
@@ -191,14 +188,14 @@ function AboutContent() {
             >
               <div className="space-y-4">
                 <div className="flex items-center gap-4">
-                  {/* CIRCULAR ROUNDED AVATAR */}
+                  {/* CIRCULAR ROUNDED AVATAR - BLACK & WHITE GRAYSCALE */}
                   <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-[#1B889A] shrink-0 shadow-md ring-2 ring-[#1B889A]/20">
                     {member.avatar_url && !member.avatar_url.includes('unsplash.com') ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img 
                         src={member.avatar_url} 
                         alt={member.name_fa} 
-                        className="w-full h-full object-cover group-hover:scale-110 group-hover:rotate-2 transition-transform duration-500" 
+                        className="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-110 transition-all duration-500" 
                       />
                     ) : (
                       <div className="w-full h-full bg-[#1B889A] text-white flex items-center justify-center font-extrabold text-2xl font-serif-persian">
@@ -269,7 +266,7 @@ function AboutContent() {
                   <img 
                     src={selectedMember.avatar_url} 
                     alt={selectedMember.name_fa} 
-                    className="w-full h-full object-cover" 
+                    className="w-full h-full object-cover grayscale contrast-125" 
                   />
                 ) : (
                   <div className="w-full h-full bg-[#1B889A] text-white flex items-center justify-center font-extrabold text-4xl font-serif-persian">
@@ -428,9 +425,6 @@ function AboutContent() {
                 <h3 className="text-base sm:text-lg font-extrabold text-[var(--text-primary)] font-serif-persian">
                   اشتراک‌گذاری پروفایل نویسنده
                 </h3>
-                <p className="text-xs text-[var(--text-secondary)]">
-                  ارسال مشخصات و بیوگرافی به همراه لینک مستقیم در شبکه‌های اجتماعی
-                </p>
               </div>
             </div>
 
@@ -442,7 +436,7 @@ function AboutContent() {
                   <img
                     src={sharingMember.avatar_url}
                     alt={sharingMember.name_fa}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover grayscale contrast-125"
                   />
                 ) : (
                   <div className="w-full h-full bg-[#1B889A] text-white flex items-center justify-center font-extrabold text-2xl font-serif-persian">
@@ -515,12 +509,12 @@ function AboutContent() {
                     <button
                       onClick={() => {
                         navigator.clipboard?.writeText(memberShareUrl);
-                        showToast('لینک کوتاه پروفایل نویسنده یادداشت شد');
+                        showToast('متن لینک کوتاه کاپی شد');
                       }}
                       className="flex items-center justify-center gap-2 p-3 rounded-2xl bg-[#1B889A]/15 hover:bg-[#1B889A] text-[#1B889A] hover:text-white border border-[#1B889A]/30 font-bold text-xs shadow-sm transition-all active:scale-95"
                     >
                       <Copy className="w-4 h-4" />
-                      <span>یادداشت لینک مستقیم</span>
+                      <span>یادداشت لینک (یادداشت شد)</span>
                     </button>
                   </div>
 
@@ -556,12 +550,12 @@ function AboutContent() {
                     <button
                       onClick={() => {
                         navigator.clipboard?.writeText(memberShareUrl);
-                        showToast('لینک کوتاه پروفایل نویسنده یادداشت شد');
+                        showToast('متن لینک کوتاه کاپی شد');
                       }}
                       className="px-4 py-2.5 rounded-xl bg-[#1B889A] hover:bg-[#156d7b] text-white font-bold text-xs flex items-center gap-1.5 shadow-md shrink-0 transition-all active:scale-95"
                     >
                       <Copy className="w-4 h-4" />
-                      <span>یادداشت</span>
+                      <span>یادداشت لینک (یادداشت شد)</span>
                     </button>
                   </div>
                 </>
