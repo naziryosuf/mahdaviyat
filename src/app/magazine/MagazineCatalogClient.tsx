@@ -13,7 +13,6 @@ import {
   Calendar, 
   CheckCircle2, 
   FileText, 
-  Sparkles,
   ArrowLeft,
   Tag,
   Search,

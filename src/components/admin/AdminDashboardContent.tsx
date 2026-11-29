@@ -34,7 +34,6 @@ import {
   Eye,
   Download,
   Zap,
-  Sparkles,
   Clock,
   UserCheck,
   ChevronUp,
@@ -1400,7 +1399,6 @@ export const AdminDashboardContent: React.FC = () => {
                   <div className="flex items-center gap-2">
                     {art.is_editorial && (
                       <span className="px-2 py-0.5 rounded-md bg-[#1B889A] text-white font-extrabold text-[10px] flex items-center gap-1 shadow-xs">
-                        <Sparkles className="w-3 h-3 fill-current" />
                         <span>سرمقاله</span>
                       </span>
                     )}
@@ -1443,8 +1441,7 @@ export const AdminDashboardContent: React.FC = () => {
                     }`}
                     title={art.is_editorial ? 'حذف از وضعیت سرمقاله' : 'تعیین به عنوان سرمقاله اصلی نشریه'}
                   >
-                    <Sparkles className={`w-3.5 h-3.5 ${art.is_editorial ? 'fill-current' : ''}`} />
-                    <span className="hidden sm:inline">{art.is_editorial ? 'سرمقاله' : 'تعیین سرمقاله'}</span>
+                    <span>{art.is_editorial ? 'سرمقاله' : 'تعیین سرمقاله'}</span>
                   </button>
                   <button
                     onClick={() => {
@@ -1918,7 +1915,6 @@ export const AdminDashboardContent: React.FC = () => {
               <div className="p-3 rounded-2xl bg-gradient-to-r from-[#1B889A]/10 to-[var(--bg-color)] border-2 border-[#1B889A]/40 flex items-center justify-between gap-3">
                 <div className="space-y-0.5">
                   <span className="font-bold text-xs text-[var(--text-primary)] font-serif-persian flex items-center gap-1.5">
-                    <Sparkles className="w-4 h-4 text-[#1B889A]" />
                     <span>تعیین به عنوان «سرمقاله اصلی نشریه» (Lead Editorial)</span>
                   </span>
                   <p className="text-[10px] text-[var(--text-secondary)]">
@@ -2408,7 +2404,6 @@ export const AdminDashboardContent: React.FC = () => {
                       }}
                     />
                     <div className="absolute top-2 right-2 px-2 py-1 rounded-md bg-black/70 text-white font-mono text-[10px] flex items-center gap-1">
-                      <Sparkles className="w-3 h-3 text-[#1B889A]" />
                       <span>پیش‌نمایش کاور ۱۶:۹ HD</span>
                     </div>
                   </div>
@@ -2522,7 +2517,6 @@ export const AdminDashboardContent: React.FC = () => {
                       }}
                     />
                     <div className="absolute top-2 right-2 px-2 py-1 rounded-md bg-black/70 text-white font-mono text-[10px] flex items-center gap-1">
-                      <Sparkles className="w-3 h-3 text-[#1B889A]" />
                       <span>پیش‌نمایش کاور ۱۶:۹ HD</span>
                     </div>
                   </div>

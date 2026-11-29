@@ -4,7 +4,7 @@ import React, { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useStore } from '@/store/useStore';
-import { FileText, Search, Clock, ArrowLeft, Sparkles, Headphones, Tag } from 'lucide-react';
+import { FileText, Search, Clock, ArrowLeft, Headphones, Tag } from 'lucide-react';
 
 function ContentCatalogInner() {
   const { articles } = useStore();
@@ -41,7 +41,6 @@ function ContentCatalogInner() {
       <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-8 shadow-2xl space-y-6 modern-card">
         <div className="max-w-2xl space-y-2">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full teal-badge text-xs font-bold shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 text-[#1B889A]" />
             <span>آرشیف کامل نوشته‌ها و سایر متون</span>
           </div>
           <h1 className="text-3xl font-extrabold text-[var(--text-primary)] font-serif-persian">نوشته‌ها و سایر متون</h1>

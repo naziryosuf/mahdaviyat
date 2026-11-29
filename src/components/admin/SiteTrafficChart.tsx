@@ -13,7 +13,6 @@ import {
   Volume2, 
   BarChart3, 
   LineChart as LineChartIcon,
-  Sparkles,
   Activity,
   RefreshCw
 } from 'lucide-react';
@@ -552,7 +551,6 @@ export const SiteTrafficChart: React.FC<SiteTrafficChartProps> = ({
         {/* Footer info note */}
         <div className="pt-3 border-t border-[var(--card-border)] flex flex-col sm:flex-row items-center justify-between text-[11px] text-[var(--text-secondary)] gap-2">
           <div className="flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#1B889A]" />
             <span>آمار به صورت بلادرنگ و تفکیک‌شده مستقیماً از سشن مراجعین سایت در دیتابیس Supabase ثبت و نمایش داده می‌شود.</span>
           </div>
           <span className="font-mono text-[10px] text-[var(--text-secondary)]">

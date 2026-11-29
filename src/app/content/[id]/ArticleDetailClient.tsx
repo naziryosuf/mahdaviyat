@@ -10,7 +10,6 @@ import {
   Printer, 
   ArrowRight, 
   Type, 
-  Sparkles, 
   Headphones, 
   Play, 
   Pause, 

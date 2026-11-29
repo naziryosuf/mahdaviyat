@@ -6,7 +6,6 @@ import { useStore } from '@/store/useStore';
 import { VideoPlayerWithDescription } from '@/components/video/VideoPlayerWithDescription';
 import { 
   Video, 
-  Sparkles, 
   Play, 
   Clock, 
   Eye, 

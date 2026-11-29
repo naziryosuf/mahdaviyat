@@ -4,7 +4,6 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useStore } from '@/store/useStore';
 import { 
-  Sparkles, 
   Volume2, 
   Video, 
   Play, 
@@ -91,7 +90,6 @@ export function MediaPageClient() {
       {/* Header Banner */}
       <section className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-6 sm:p-10 shadow-xl space-y-4 modern-card">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full teal-badge text-xs font-bold shadow-sm">
-          <Sparkles className="w-4 h-4 text-[#1B889A]" />
           <span>آرشیف جامع چندرسانه‌ای</span>
         </div>
         <h1 className="text-2xl sm:text-4xl font-extrabold text-[var(--text-primary)] font-serif-persian">
@@ -480,7 +478,6 @@ export function MediaPageClient() {
                 </div>
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <Sparkles className="w-3.5 h-3.5 text-[#1B889A]" />
                     <span className="text-xs font-bold text-[#1B889A]">{info.category_fa}</span>
                   </div>
                   <h3 className="text-sm font-bold text-[var(--text-primary)] font-serif-persian">

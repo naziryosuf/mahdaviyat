@@ -6,7 +6,6 @@ import {
   Pause, 
   Square, 
   Volume2, 
-  Sparkles, 
   FastForward, 
   Headphones, 
   MousePointerClick, 

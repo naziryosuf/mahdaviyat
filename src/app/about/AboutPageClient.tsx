@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useStore } from '@/store/useStore';
 import { 
-  Sparkles, 
   Users, 
   BookOpen, 
   Target, 
@@ -120,7 +119,6 @@ function AboutContent() {
       <section className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-8 sm:p-12 shadow-xl space-y-6 modern-card">
         <div className="max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full teal-badge text-xs font-bold shadow-sm">
-            <Sparkles className="w-4 h-4 text-[#1B889A]" />
             <span>رسالت و چشم‌انداز راهبردی</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-[var(--text-primary)] font-serif-persian leading-tight">

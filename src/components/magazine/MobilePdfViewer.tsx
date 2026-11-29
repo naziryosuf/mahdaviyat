@@ -15,8 +15,7 @@ import {
   RotateCcw,
   AlertCircle,
   FileText,
-  Layers,
-  Sparkles
+  Layers
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 

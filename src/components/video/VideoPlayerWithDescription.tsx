@@ -12,7 +12,6 @@ import {
   Check, 
   ChevronDown, 
   ChevronUp,
-  Sparkles,
   Video,
   Globe
 } from 'lucide-react';
