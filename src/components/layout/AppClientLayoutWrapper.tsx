@@ -7,21 +7,13 @@ import { Footer } from "@/components/layout/Footer";
 import { PersistentAudioBar } from "@/components/audio/PersistentAudioBar";
 import { InitialSitePreloader } from "@/components/common/InitialSitePreloader";
 import { ThemeTransitionWave } from "@/components/common/ThemeTransitionWave";
-import { SiteAccessLockGate } from "@/components/common/SiteAccessLockGate";
 import { useStore } from "@/store/useStore";
 import { recordPageVisit } from "@/utils/siteAnalytics";
 
 export const AppClientLayoutWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isLoaded, setIsLoaded] = useState(false);
-  const [hasAccess, setHasAccess] = useState(false);
 
   useEffect(() => {
-    // Clear any persistent storage to ensure strict security on every page reload
-    if (typeof window !== 'undefined') {
-      localStorage.removeItem('mahdism_site_access_granted');
-      sessionStorage.removeItem('mahdism_site_access_granted');
-    }
-
     // Record anonymous visitor traffic
     recordPageVisit();
 
@@ -55,16 +47,6 @@ export const AppClientLayoutWrapper: React.FC<{ children: React.ReactNode }> = (
     };
   }, []);
 
-  // If passcode not entered, show lock screen gate only
-  if (!hasAccess) {
-    return (
-      <>
-        <ThemeTransitionWave />
-        <SiteAccessLockGate onUnlock={() => setHasAccess(true)} />
-      </>
-    );
-  }
-
   return (
     <>
       <ThemeTransitionWave />
@@ -76,7 +58,7 @@ export const AppClientLayoutWrapper: React.FC<{ children: React.ReactNode }> = (
         )}
       </AnimatePresence>
 
-      {/* 2. ENTIRE WEBSITE CONTENT COMPLETELY HIDDEN (NO BLUR, NO PEEKING) UNTIL PRELOADER FINISHES */}
+      {/* 2. ENTIRE WEBSITE CONTENT */}
       <div className={`min-h-screen flex flex-col justify-between transition-opacity duration-300 ${
         isLoaded ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
       }`}>
