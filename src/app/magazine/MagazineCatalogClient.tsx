@@ -179,12 +179,14 @@ function MagazineContentInner() {
                   >
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                       
-                      {/* 1. بخش تصویر مجله (کلیک روی عکس مطالعه آنلاین را باز می‌کند) */}
+                      {/* 1. بخش تصویر مجله (کلیک روی عکس مطالعه آنلاین در تب جدید را باز می‌کند) */}
                       <div className="lg:col-span-5 space-y-3">
-                        <div 
-                          onClick={() => setSelectedIssue(issue)}
-                          className="relative w-full aspect-video overflow-hidden rounded-xl border-2 border-[#1B889A]/30 hover:border-[#1B889A] max-w-sm mx-auto bg-stone-900 shadow-2xl group cursor-pointer transition-all active:scale-[0.98] flex items-center justify-center"
-                          title="برای مطالعه آنلاین مجله کلیک نمایید"
+                        <a 
+                          href={`/magazine?issue=${issue.id}&read=1`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="relative w-full aspect-video overflow-hidden rounded-2xl border-2 border-[#1B889A]/30 hover:border-[#1B889A] max-w-sm mx-auto bg-stone-900 shadow-2xl group cursor-pointer transition-all active:scale-[0.98] flex items-center justify-center block"
+                          title="برای مطالعه آنلاین مجله در پنجره جدید کلیک نمایید"
                         >
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
@@ -198,10 +200,11 @@ function MagazineContentInner() {
                           <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                             <span className="px-4 py-2 rounded-xl bg-[#1B889A] text-white font-extrabold text-xs shadow-lg flex items-center gap-2">
                               <BookOpen className="w-4 h-4" />
-                              <span>مطالعه آنلاین مجله</span>
+                              <span>مطالعه آنلاین در صفحه جدید</span>
+                              <ExternalLink className="w-3.5 h-3.5" />
                             </span>
                           </div>
-                        </div>
+                        </a>
                       </div>
 
                       {/* 2. مشخصات و توضیحات جامع مجله (بخش اختصاصی وسیع) */}
@@ -220,12 +223,17 @@ function MagazineContentInner() {
                           </div>
                         </div>
 
-                        {/* عنوان مجله (کلیک روی عنوان نیز مطالعه آنلاین را باز می‌کند) */}
-                        <h2 
-                          onClick={() => setSelectedIssue(issue)}
-                          className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] font-serif-persian leading-snug cursor-pointer hover:text-[#1B889A] transition-colors"
-                        >
-                          {issue.title_fa}
+                        {/* عنوان مجله (کلیک روی عنوان نیز در صفحه جدید باز می‌کند) */}
+                        <h2 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] font-serif-persian leading-snug">
+                          <a 
+                            href={`/magazine?issue=${issue.id}&read=1`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hover:text-[#1B889A] transition-colors inline-flex items-center gap-2"
+                          >
+                            <span>{issue.title_fa}</span>
+                            <ExternalLink className="w-4 h-4 text-[#1B889A] opacity-70" />
+                          </a>
                         </h2>
 
                         {/* بخش توضیحات جامع و وسیع با فضای کافی */}
@@ -236,41 +244,70 @@ function MagazineContentInner() {
                           </p>
                         </div>
 
-                        {/* کلمات کلیدی و هشتگ‌ها در انتهای بخش توضیحات */}
+                        {/* کلمات کلیدی و هشتگ‌ها در انتهای بخش توضیحات با فاصله تفکیک‌شده و استاندارد */}
                         {issue.tags && issue.tags.length > 0 && (
-                          <div className="pt-2 flex flex-wrap items-center gap-2">
-                            <span className="text-xs font-bold text-[var(--text-secondary)] flex items-center gap-1 font-serif-persian">
+                          <div className="pt-3 pb-1 space-y-2">
+                            <span className="text-xs font-bold text-[var(--text-secondary)] flex items-center gap-1.5 font-serif-persian">
                               <Tag className="w-3.5 h-3.5 text-[#1B889A]" />
-                              کلمات کلیدی و هشتگ‌ها:
+                              <span>کلمات کلیدی و برچسب‌های این شماره:</span>
                             </span>
-                            {issue.tags.map((tag, idx) => {
-                              const cleanTagName = tag.startsWith('#') ? tag : `#${tag}`;
-                              const searchKeyword = tag.replace(/^#/, '').trim();
-                              return (
-                                <Link
-                                  key={idx}
-                                  href={`/?search=${encodeURIComponent(searchKeyword)}`}
-                                  className="px-3 py-1.5 rounded-full font-mono text-xs font-extrabold transition-all shadow-sm active:scale-95 flex items-center gap-1.5 cursor-pointer bg-[#1B889A]/15 border border-[#1B889A]/40 text-[#1B889A] hover:bg-[#1B889A] hover:text-white"
-                                  title={`جستجوی هشتگ ${cleanTagName} در صفحه اصلی`}
-                                >
-                                  <span>{cleanTagName}</span>
-                                  <Search className="w-3 h-3 opacity-70" />
-                                </Link>
-                              );
-                            })}
+                            <div className="flex flex-wrap items-center gap-2.5">
+                              {issue.tags.map((tag, idx) => {
+                                const cleanTagName = tag.startsWith('#') ? tag : `#${tag}`;
+                                const searchKeyword = tag.replace(/^#/, '').trim();
+                                return (
+                                  <Link
+                                    key={idx}
+                                    href={`/?search=${encodeURIComponent(searchKeyword)}`}
+                                    className="px-3.5 py-1.5 rounded-full font-mono text-xs font-bold transition-all shadow-sm active:scale-95 flex items-center gap-1.5 cursor-pointer bg-[#1B889A]/15 border border-[#1B889A]/40 text-[#1B889A] hover:bg-[#1B889A] hover:text-white"
+                                    title={`جستجوی هشتگ ${cleanTagName} در صفحه اصلی`}
+                                  >
+                                    <span>{cleanTagName}</span>
+                                    <Search className="w-3 h-3 opacity-70" />
+                                  </Link>
+                                );
+                              })}
+                            </div>
                           </div>
                         )}
 
-                        {/* سه دکمه اصلی: مطالعه آنلاین، دانلود مجله و اشتراک‌گذاری */}
+                        {/* سه دکمه اصلی: مطالعه آنلاین در صفحه جدید، دانلود مجله و اشتراک‌گذاری */}
                         <div className="flex flex-col sm:flex-row gap-3 pt-2">
                           
-                          <button
-                            onClick={() => setSelectedIssue(issue)}
+                          <a
+                            href={`/magazine?issue=${issue.id}&read=1`}
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="flex-1 flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl bg-[#1B889A] hover:bg-[#156d7b] text-white font-extrabold text-xs sm:text-sm transition-all shadow-lg shadow-[#1B889A]/30 active:scale-95"
                           >
                             <BookOpen className="w-4 h-4 sm:w-5 sm:h-5" />
-                            <span>مطالعه آنلاین</span>
+                            <span>مطالعه آنلاین (صفحه جدید)</span>
+                            <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+                          </a>
+
+                          <a
+                            href={issue.pdf_url || '/downloads/mahdism_issue_1.pdf'}
+                            download={`مجله_ایدئولوژی_مهدویت_شماره_${issue.issue_number}.pdf`}
+                            target="_blank"
+                            rel="noreferrer"
+                            onClick={() => {
+                              incrementMagazineDownloads(issue.id);
+                            }}
+                            className="flex-1 flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl bg-[var(--bg-color)] hover:bg-[var(--muted-bg)] text-[var(--text-primary)] border border-[var(--card-border)] font-bold text-xs sm:text-sm transition-all active:scale-95"
+                          >
+                            <Download className="w-4 h-4 sm:w-5 sm:h-5 text-[#1B889A]" />
+                            <span>دانلود مجله (PDF)</span>
+                          </a>
+
+                          <button
+                            onClick={() => setSharingIssue(issue)}
+                            title="اشتراک‌گذاری این شماره مجله"
+                            className="px-4 py-3.5 rounded-xl bg-[var(--bg-color)] hover:bg-[#1B889A]/15 text-[var(--text-secondary)] hover:text-[#1B889A] border border-[var(--card-border)] hover:border-[#1B889A]/30 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all active:scale-95"
+                          >
+                            <Share2 className="w-4 h-4 text-[#1B889A]" />
+                            <span className="sm:hidden">اشتراک‌گذاری</span>
                           </button>
+                        </div>
 
                           <a
                             href={issue.pdf_url || '/downloads/mahdism_issue_1.pdf'}

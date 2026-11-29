@@ -38,13 +38,12 @@ function ContentCatalogInner() {
     <div className="space-y-8 py-4">
       
       {/* Header & Search */}
-      <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-8 shadow-2xl space-y-6 modern-card">
-        <div className="max-w-2xl space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full teal-badge text-xs font-bold shadow-sm">
-            <span>آرشیف کامل نوشته‌ها و سایر متون</span>
-          </div>
-          <h1 className="text-3xl font-extrabold text-[var(--text-primary)] font-serif-persian">نوشته‌ها و سایر متون</h1>
-          <p className="text-sm text-[var(--text-secondary)] font-serif-persian leading-relaxed">
+      <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 modern-card">
+        <div className="max-w-3xl space-y-2">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] font-serif-persian leading-snug">
+            به بخش نوشته‌های مجله ایدئولوژی مهدویت خوش آمدید
+          </h1>
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)] font-serif-persian leading-relaxed">
             مجموعه کامل سرمقاله‌ها، مقالات علمی، تحلیل‌ها، تبصره‌ها و اشعار نشریه ایدئولوژی مهدویت.
           </p>
         </div>
@@ -84,10 +83,10 @@ function ContentCatalogInner() {
         <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-8 sm:p-12 text-center space-y-4 modern-card">
           <FileText className="w-12 h-12 text-[#1B889A] mx-auto opacity-70" />
           <h3 className="text-lg font-bold text-[var(--text-primary)] font-serif-persian">
-            {searchQuery ? `هیچ نوشته‌ای با عنوان یا هشتگ «${searchQuery}» یافت نشد` : 'هنوز نوشته‌ای ثبت نگردیده است'}
+            هیچ مطلبی یافت نشد.
           </h3>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-md mx-auto">
-            می‌توانید عبارات جستجو را تغییر دهید یا از پنل مدیریت نوشته‌های جدید انتشار دهید.
+            می‌توانید کلمه یا عبارت جستجو را تغییر دهید یا دسته‌بندی دیگری را انتخاب کنید.
           </p>
         </div>
       ) : (

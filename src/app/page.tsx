@@ -591,8 +591,8 @@ function HomeContent() {
 
                     <div className="pt-2 border-t border-[var(--card-border)] flex items-center justify-between text-xs text-[var(--text-secondary)]">
                       <span>شماره {iss.issue_number}</span>
-                      <Link href="/magazine" className="text-[#1B889A] font-bold hover:underline flex items-center gap-1 shrink-0">
-                        <span>ورق زدن آنلاین</span>
+                      <Link href={`/magazine?issue=${iss.id}&read=1`} target="_blank" className="text-[#1B889A] font-bold hover:underline flex items-center gap-1 shrink-0">
+                        <span>امکان مرور سریع</span>
                         <ArrowLeft className="w-3.5 h-3.5" />
                       </Link>
                     </div>
@@ -739,8 +739,8 @@ function HomeContent() {
 
                     <div className="pt-2 border-t border-[var(--card-border)] flex items-center justify-between text-xs text-[var(--text-secondary)]">
                       <span>شماره {iss.issue_number}</span>
-                      <Link href="/magazine" className="text-[#1B889A] font-bold hover:underline flex items-center gap-1 shrink-0">
-                        <span>ورق زدن آنلاین</span>
+                      <Link href={`/magazine?issue=${iss.id}&read=1`} target="_blank" className="text-[#1B889A] font-bold hover:underline flex items-center gap-1 shrink-0">
+                        <span>امکان مرور سریع</span>
                         <ArrowLeft className="w-3.5 h-3.5" />
                       </Link>
                     </div>
@@ -1321,10 +1321,11 @@ function HomeContent() {
                           </a>
 
                           <Link
-                            href={`/magazine?issue=${issue.id}`}
+                            href={`/magazine?issue=${issue.id}&read=1`}
+                            target="_blank"
                             className="text-[#1B889A] font-bold hover:underline flex items-center gap-1 shrink-0"
                           >
-                            <span>ورق زدن آنلاین</span>
+                            <span>امکان مرور سریع</span>
                             <ArrowLeft className="w-3.5 h-3.5" />
                           </Link>
                         </div>

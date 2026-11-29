@@ -88,16 +88,58 @@ export function MediaPageClient() {
     <div className="space-y-10 py-6">
       
       {/* Header Banner */}
-      <section className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-6 sm:p-10 shadow-xl space-y-4 modern-card">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full teal-badge text-xs font-bold shadow-sm">
-          <span>آرشیف جامع چندرسانه‌ای</span>
+      <section className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-6 sm:p-10 shadow-xl space-y-5 modern-card">
+        <div className="space-y-2">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] font-serif-persian leading-snug">
+            به مرکز چندرسانه‌ای مجله ایدئولوژی خوش آمدید
+          </h1>
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-2xl leading-relaxed font-serif-persian">
+            دسترسی به محتوای صوتی، ویدیویی، گرافیکی و غیره...
+          </p>
         </div>
-        <h1 className="text-2xl sm:text-4xl font-extrabold text-[var(--text-primary)] font-serif-persian">
-          چندرسانه‌ای مجله <span className="teal-gradient-text">ایدئولوژی مهدویت</span>
-        </h1>
-        <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-2xl leading-relaxed">
-          دسترسی به محتوای صوتی، محتوای ویدیویی، محتوای تصویری و گرافیکی و مطالب شنیداری.
-        </p>
+
+        {/* دو دکمه اختصاصی ناوبری به صفحات مستقل صوتی و ویدیویی */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+          <Link
+            href="/audio"
+            className="flex items-center justify-between p-4 rounded-2xl bg-[var(--bg-color)] border-2 border-[#1B889A]/30 hover:border-[#1B889A] hover:bg-[#1B889A]/10 transition-all shadow-sm group"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-[#1B889A]/15 border border-[#1B889A]/30 flex items-center justify-center text-[#1B889A] group-hover:scale-110 transition-transform">
+                <Volume2 className="w-5 h-5" />
+              </div>
+              <div>
+                <span className="block text-sm font-extrabold text-[var(--text-primary)] font-serif-persian group-hover:text-[#1B889A] transition-colors">
+                  صفحه اختصاصی مطالب محتوای صوتی
+                </span>
+                <span className="block text-[11px] text-[var(--text-secondary)]">
+                  دسترسی به تمام پادکست‌ها و نواهای مهدوی
+                </span>
+              </div>
+            </div>
+            <ArrowLeft className="w-4 h-4 text-[#1B889A] group-hover:-translate-x-1 transition-transform" />
+          </Link>
+
+          <Link
+            href="/video"
+            className="flex items-center justify-between p-4 rounded-2xl bg-[var(--bg-color)] border-2 border-[#1B889A]/30 hover:border-[#1B889A] hover:bg-[#1B889A]/10 transition-all shadow-sm group"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-[#1B889A]/15 border border-[#1B889A]/30 flex items-center justify-center text-[#1B889A] group-hover:scale-110 transition-transform">
+                <Video className="w-5 h-5" />
+              </div>
+              <div>
+                <span className="block text-sm font-extrabold text-[var(--text-primary)] font-serif-persian group-hover:text-[#1B889A] transition-colors">
+                  صفحه اختصاصی مطالب ویدیویی
+                </span>
+                <span className="block text-[11px] text-[var(--text-secondary)]">
+                  مشاهده کلیپ‌ها، مستندها و نماهنگ‌ها
+                </span>
+              </div>
+            </div>
+            <ArrowLeft className="w-4 h-4 text-[#1B889A] group-hover:-translate-x-1 transition-transform" />
+          </Link>
+        </div>
 
         {/* Tab Filters */}
         <div className="pt-4 flex flex-wrap items-center gap-2 border-t border-[var(--card-border)]">
