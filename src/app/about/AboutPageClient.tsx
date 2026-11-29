@@ -423,7 +423,7 @@ function AboutContent() {
               </div>
               <div className="text-right">
                 <h3 className="text-base sm:text-lg font-extrabold text-[var(--text-primary)] font-serif-persian">
-                  اشتراک‌گذاری پروفایل نویسنده
+                  اشتراک‌گذاری و منبع
                 </h3>
               </div>
             </div>

@@ -5,6 +5,7 @@ import { AnimatePresence } from 'framer-motion';
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PersistentAudioBar } from "@/components/audio/PersistentAudioBar";
+import { QuickAccessFloatingBar } from "@/components/common/QuickAccessFloatingBar";
 import { InitialSitePreloader } from "@/components/common/InitialSitePreloader";
 import { ThemeTransitionWave } from "@/components/common/ThemeTransitionWave";
 import { useStore } from "@/store/useStore";
@@ -70,6 +71,7 @@ export const AppClientLayoutWrapper: React.FC<{ children: React.ReactNode }> = (
         </div>
         <Footer />
         <PersistentAudioBar />
+        <QuickAccessFloatingBar />
       </div>
     </>
   );

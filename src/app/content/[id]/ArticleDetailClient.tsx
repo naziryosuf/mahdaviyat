@@ -264,9 +264,8 @@ export function ArticleDetailClient({ id, initialArticle }: ArticleDetailClientP
               </div>
               <div className="text-right">
                 <h3 className="text-base font-extrabold text-[var(--text-primary)] font-serif-persian">
-                  اشتراک‌گذاری این مقاله
+                  اشتراک‌گذاری و منبع
                 </h3>
-                <p className="text-xs text-[var(--text-secondary)]">ارسال همراه با تصویر کاور و عنوان کامل در واتساپ و تلگرام</p>
               </div>
             </div>
 
@@ -280,9 +279,6 @@ export function ArticleDetailClient({ id, initialArticle }: ArticleDetailClientP
                     alt={article.title_fa}
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute top-2 right-2 px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md text-white text-[10px] font-bold">
-                    پیش‌نمایش کاور در واتساپ و تلگرام
-                  </div>
                 </div>
               )}
               <div className="p-3.5 space-y-1 text-right">
@@ -423,8 +419,9 @@ export function ArticleDetailClient({ id, initialArticle }: ArticleDetailClientP
       {/* Article Header */}
       <header className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-xl space-y-5 modern-card printable-area">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="px-3.5 py-1 rounded-full teal-badge text-xs font-bold">
-            {article.category_fa}
+          <span className="px-3.5 py-1 rounded-full teal-badge text-xs font-bold flex items-center gap-1.5 shadow-sm">
+            <FileText className="w-3.5 h-3.5 text-[#1B889A]" />
+            <span>نوع محتوا: {article.category_fa || 'مقاله تحلیلی'}</span>
           </span>
 
           {/* Reading Customization & Action Bar */}

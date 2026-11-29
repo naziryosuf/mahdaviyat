@@ -367,7 +367,7 @@ function MagazineContentInner() {
                   <Share2 className="w-5 h-5" />
                 </div>
                 <h3 className="font-extrabold text-base text-[var(--text-primary)] font-serif-persian">
-                  اشتراک‌گذاری مجله
+                  اشتراک‌گذاری و منبع
                 </h3>
               </div>
               <button 

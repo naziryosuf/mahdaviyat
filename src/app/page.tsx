@@ -808,10 +808,15 @@ function HomeContent() {
           {articles.length > 0 && (
             <section className="space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--card-border)] pb-3">
-                <h2 className="text-base sm:text-xl font-extrabold text-[var(--text-primary)] font-serif-persian flex items-center gap-2">
-                  <FileText className="w-5 sm:w-6 h-5 sm:h-6 text-[#1B889A]" />
-                  <span>نوشته‌های اخیر</span>
-                </h2>
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <h2 className="text-base sm:text-xl font-extrabold text-[var(--text-primary)] font-serif-persian flex items-center gap-2">
+                    <FileText className="w-5 sm:w-6 h-5 sm:h-6 text-[#1B889A]" />
+                    <span>نوشته‌های اخیر</span>
+                  </h2>
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#1B889A]/15 border border-[#1B889A]/30 text-[#1B889A] text-[10px] font-bold shadow-xs">
+                    📄 مقالات و یادداشت‌ها
+                  </span>
+                </div>
                 <Link
                   href="/content"
                   className="text-xs text-[#1B889A] font-bold hover:underline flex items-center gap-1 shrink-0"
@@ -880,10 +885,15 @@ function HomeContent() {
           {audios.length > 0 && (
             <section className="space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--card-border)] pb-3">
-                <h2 className="text-base sm:text-xl font-extrabold text-[var(--text-primary)] font-serif-persian flex items-center gap-2">
-                  <Volume2 className="w-5 sm:w-6 h-5 sm:h-6 text-[#1B889A]" />
-                  <span>صوتی‌های اخیر</span>
-                </h2>
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <h2 className="text-base sm:text-xl font-extrabold text-[var(--text-primary)] font-serif-persian flex items-center gap-2">
+                    <Volume2 className="w-5 sm:w-6 h-5 sm:h-6 text-[#1B889A]" />
+                    <span>صوتی‌های اخیر</span>
+                  </h2>
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#1B889A]/15 border border-[#1B889A]/30 text-[#1B889A] text-[10px] font-bold shadow-xs">
+                    🎧 شنیداری و پادکست
+                  </span>
+                </div>
                 <Link
                   href="/audio"
                   className="text-xs text-[#1B889A] font-bold hover:underline flex items-center gap-1 shrink-0"
@@ -1104,10 +1114,15 @@ function HomeContent() {
           {sortedVideos.length > 0 && (
             <section className="space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--card-border)] pb-3">
-                <h2 className="text-base sm:text-lg font-extrabold text-[var(--text-primary)] font-serif-persian flex items-center gap-2">
-                  <Video className="w-4.5 h-4.5 text-[#1B889A]" />
-                  <span>ویدیوهای اخیر</span>
-                </h2>
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <h2 className="text-base sm:text-lg font-extrabold text-[var(--text-primary)] font-serif-persian flex items-center gap-2">
+                    <Video className="w-4.5 h-4.5 text-[#1B889A]" />
+                    <span>ویدیوهای اخیر</span>
+                  </h2>
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#1B889A]/15 border border-[#1B889A]/30 text-[#1B889A] text-[10px] font-bold shadow-xs">
+                    🎬 کلیپ‌ها و نماهنگ‌ها
+                  </span>
+                </div>
                 <Link
                   href="/media?tab=videos"
                   className="text-xs text-[#1B889A] font-bold hover:underline flex items-center gap-1 shrink-0"
@@ -1235,10 +1250,15 @@ function HomeContent() {
           {sortedMagazines.length > 0 && (
             <section className="space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--card-border)] pb-3">
-                <h2 className="text-base sm:text-xl font-extrabold text-[var(--text-primary)] font-serif-persian flex items-center gap-2">
-                  <Newspaper className="w-5 sm:w-6 h-5 sm:h-6 text-[#1B889A]" />
-                  <span>شماره‌های مجلهٔ ایدئولوژی مهدویت</span>
-                </h2>
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <h2 className="text-base sm:text-xl font-extrabold text-[var(--text-primary)] font-serif-persian flex items-center gap-2">
+                    <Newspaper className="w-5 sm:w-6 h-5 sm:h-6 text-[#1B889A]" />
+                    <span>شماره‌های مجلهٔ ایدئولوژی مهدویت</span>
+                  </h2>
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#1B889A]/15 border border-[#1B889A]/30 text-[#1B889A] text-[10px] font-bold shadow-xs">
+                    📖 نسخه کامل A4
+                  </span>
+                </div>
                 <Link
                   href="/magazine"
                   className="text-xs text-[#1B889A] font-bold hover:underline flex items-center gap-1 shrink-0"

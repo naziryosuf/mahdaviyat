@@ -138,7 +138,7 @@ ${shareUrl}`;
               <Share2 className="w-4 h-4" />
             </div>
             <h3 className="text-sm font-extrabold text-[var(--text-primary)] font-serif-persian leading-none">
-              اشتراک‌گذاری فایل صوتی
+              اشتراک‌گذاری و منبع
             </h3>
           </div>
 
