@@ -260,6 +260,8 @@ export const AdminDashboardContent: React.FC = () => {
   const [artTags, setArtTags] = useState('#معرفت‌شناسی, #مهدویت');
   const [artIsEditorial, setArtIsEditorial] = useState(false);
   const [articleCoverFile, setArticleCoverFile] = useState<File | null>(null);
+  const [artPdfUrl, setArtPdfUrl] = useState('');
+  const [articlePdfFile, setArticlePdfFile] = useState<File | null>(null);
 
   // Dynamic Article Categories State
   const [articleCategories, setArticleCategories] = useState<string[]>([
@@ -312,6 +314,19 @@ export const AdminDashboardContent: React.FC = () => {
     }
   };
 
+  const handleArticlePdfFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setArticlePdfFile(file);
+      try {
+        const previewBlobUrl = URL.createObjectURL(file);
+        setArtPdfUrl(previewBlobUrl);
+      } catch (err) {
+        console.error('Error creating PDF preview:', err);
+      }
+    }
+  };
+
   useEffect(() => {
     if (artContent) {
       setArtReadTime(calculateReadingTimeFa(artContent));
@@ -330,6 +345,8 @@ export const AdminDashboardContent: React.FC = () => {
     setArtTags('#معرفت‌شناسی, #مهدویت');
     setArtIsEditorial(false);
     setArticleCoverFile(null);
+    setArtPdfUrl('');
+    setArticlePdfFile(null);
     setShowArticleModal(true);
   };
 
@@ -345,6 +362,8 @@ export const AdminDashboardContent: React.FC = () => {
     setArtTags(art.tags ? art.tags.join(', ') : '#معرفت‌شناسی, #مهدویت');
     setArtIsEditorial(!!art.is_editorial);
     setArticleCoverFile(null);
+    setArtPdfUrl(art.pdf_url || '');
+    setArticlePdfFile(null);
     setShowArticleModal(true);
   };
 
@@ -361,6 +380,12 @@ export const AdminDashboardContent: React.FC = () => {
         finalImageUrl = await uploadMagazineFile(articleCoverFile, 'covers');
       }
 
+      let finalPdfUrl = artPdfUrl;
+      if (articlePdfFile) {
+        setSaveToast({ msg: 'در حال آپلود فایل PDF مقاله به حافظه ابری...', type: 'loading' });
+        finalPdfUrl = await uploadMagazineFile(articlePdfFile, 'pdfs');
+      }
+
       const parsedTags = parseTagsInput(artTags);
 
       if (editingArticle) {
@@ -372,6 +397,7 @@ export const AdminDashboardContent: React.FC = () => {
           author_name_fa: artAuthor,
           author_title_fa: artAuthorTitle,
           image_url: finalImageUrl,
+          pdf_url: finalPdfUrl,
           read_time_fa: artReadTime,
           tags: parsedTags,
           is_editorial: artIsEditorial,
@@ -390,6 +416,7 @@ export const AdminDashboardContent: React.FC = () => {
           read_time_fa: artReadTime,
           published_at: new Date().toLocaleDateString('fa-IR'),
           image_url: finalImageUrl,
+          pdf_url: finalPdfUrl,
           tags: parsedTags,
           featured: false,
           is_editorial: artIsEditorial,
@@ -1959,6 +1986,54 @@ export const AdminDashboardContent: React.FC = () => {
                   <span>سایز پیشنهادی و استاندارد: ۱۲۸۰ × ۷۲۰ پیکسل (نسبت 16:9 کیفیت HD - تنظیم خودکار و بدون کشیدگی در موبایل و کامپیوتر)</span>
                 </div>
               </div>
+
+              {/* ARTICLE PDF UPLOAD */}
+              <div className="space-y-2 p-3 rounded-2xl bg-[var(--bg-color)] border border-[var(--card-border)]">
+                <div className="flex items-center justify-between">
+                  <label className="font-bold text-[var(--text-primary)] flex items-center gap-1.5">
+                    <FileText className="w-4 h-4 text-[#1B889A]" />
+                    <span>فایل PDF مقاله (اختیاری جهت دانلود و مطالعه):</span>
+                  </label>
+                  
+                  {/* PDF Upload Button from Device */}
+                  <label className="px-3 py-1.5 rounded-xl bg-[#1B889A]/15 text-[#1B889A] hover:bg-[#1B889A] hover:text-white font-bold cursor-pointer transition-all flex items-center gap-1.5 text-xs">
+                    <Upload className="w-3.5 h-3.5" />
+                    <span>انتخاب PDF از دیوایس</span>
+                    <input type="file" accept="application/pdf,.pdf" onChange={handleArticlePdfFileUpload} className="hidden" />
+                  </label>
+                </div>
+
+                <input
+                  type="text"
+                  value={artPdfUrl}
+                  onChange={e => {
+                    setArtPdfUrl(e.target.value);
+                    setArticlePdfFile(null);
+                  }}
+                  placeholder="یا آدرس لینک مستقیم فایل PDF را وارد نمایید..."
+                  className="w-full p-2.5 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl font-mono text-[var(--text-primary)] dir-ltr text-left"
+                />
+
+                {articlePdfFile && (
+                  <div className="text-xs text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/40 p-2 rounded-lg border border-teal-200/50 flex items-center justify-between font-bold">
+                    <span className="flex items-center gap-1.5 truncate">
+                      <FileText className="w-4 h-4 shrink-0 text-[#1B889A]" />
+                      <span>فایل انتخاب‌شده: {articlePdfFile.name} ({(articlePdfFile.size / (1024 * 1024)).toFixed(2)} MB)</span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setArticlePdfFile(null);
+                        setArtPdfUrl('');
+                      }}
+                      className="text-red-500 hover:text-red-700 text-xs mr-2 shrink-0 font-bold"
+                    >
+                      حذف فایل
+                    </button>
+                  </div>
+                )}
+              </div>
+
               <div>
                 <label className="block font-bold mb-1 text-[var(--text-primary)]">کلمات کلیدی و هشتگ‌ها (#هشتگ با کاما جدا کنید):</label>
                 <input

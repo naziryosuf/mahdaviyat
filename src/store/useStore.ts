@@ -246,7 +246,7 @@ export const useStore = create<AppState>((set, get) => ({
 
     try {
       const cleanArticleForDb = (art: Article) => {
-        const { is_editorial, ...rest } = art;
+        const { is_editorial, pdf_url, ...rest } = art;
         const tags = Array.isArray(rest.tags) ? [...rest.tags] : [];
         if (is_editorial && !tags.includes('#سرمقاله_اصلی')) {
           tags.push('#سرمقاله_اصلی');
@@ -254,7 +254,12 @@ export const useStore = create<AppState>((set, get) => ({
           const idx = tags.indexOf('#سرمقاله_اصلی');
           if (idx !== -1) tags.splice(idx, 1);
         }
-        return { ...rest, tags };
+        let dev = rest.submitted_device || '';
+        dev = dev.replace(/PDFURL:[^|]*\|\|/, '');
+        if (pdf_url) {
+          dev = `PDFURL:${pdf_url}||${dev}`;
+        }
+        return { ...rest, tags, submitted_device: dev };
       };
 
       const cleanTeamMemberForDb = (tm: TeamMember) => {
@@ -520,7 +525,7 @@ export const useStore = create<AppState>((set, get) => ({
     }));
 
     try {
-      const { is_editorial, ...rest } = newArticle;
+      const { is_editorial, pdf_url, ...rest } = newArticle;
       const tags = Array.isArray(rest.tags) ? [...rest.tags] : [];
       if (is_editorial && !tags.includes('#سرمقاله_اصلی')) {
         tags.push('#سرمقاله_اصلی');
@@ -528,7 +533,12 @@ export const useStore = create<AppState>((set, get) => ({
         const idx = tags.indexOf('#سرمقاله_اصلی');
         if (idx !== -1) tags.splice(idx, 1);
       }
-      await supabase.from('articles').upsert({ ...rest, tags });
+      let dev = rest.submitted_device || '';
+      dev = dev.replace(/PDFURL:[^|]*\|\|/, '');
+      if (pdf_url) {
+        dev = `PDFURL:${pdf_url}||${dev}`;
+      }
+      await supabase.from('articles').upsert({ ...rest, tags, submitted_device: dev });
     } catch (e) {
       console.error('Supabase addArticle error:', e);
     }
@@ -562,7 +572,7 @@ export const useStore = create<AppState>((set, get) => ({
     if (updatedArt) {
       try {
         const currentArt: Article = updatedArt;
-        const { is_editorial, ...rest } = currentArt;
+        const { is_editorial, pdf_url, ...rest } = currentArt;
         const tags = Array.isArray(rest.tags) ? [...rest.tags] : [];
         if (is_editorial && !tags.includes('#سرمقاله_اصلی')) {
           tags.push('#سرمقاله_اصلی');
@@ -570,7 +580,12 @@ export const useStore = create<AppState>((set, get) => ({
           const idx = tags.indexOf('#سرمقاله_اصلی');
           if (idx !== -1) tags.splice(idx, 1);
         }
-        await supabase.from('articles').upsert({ ...rest, tags });
+        let dev = rest.submitted_device || '';
+        dev = dev.replace(/PDFURL:[^|]*\|\|/, '');
+        if (pdf_url) {
+          dev = `PDFURL:${pdf_url}||${dev}`;
+        }
+        await supabase.from('articles').upsert({ ...rest, tags, submitted_device: dev });
       } catch (e) {
         console.error('Supabase updateArticle error:', e);
       }
@@ -1027,10 +1042,18 @@ export const useStore = create<AppState>((set, get) => ({
       // 1. Articles
       const { data: supaArticles, error: artErr } = await supabase.from('articles').select('*').order('created_at', { ascending: false });
       if (!artErr && supaArticles) {
-        const mappedArticles = supaArticles.map((art: any) => ({
-          ...art,
-          is_editorial: Boolean(art.is_editorial || art.tags?.includes('#سرمقاله_اصلی') || art.category_fa === 'سرمقاله‌ها')
-        }));
+        const mappedArticles = supaArticles.map((art: any) => {
+          let pdf_url = art.pdf_url;
+          if (!pdf_url && art.submitted_device?.includes('PDFURL:')) {
+            const match = art.submitted_device.match(/PDFURL:([^|]+)\|\|/);
+            if (match) pdf_url = match[1];
+          }
+          return {
+            ...art,
+            pdf_url,
+            is_editorial: Boolean(art.is_editorial || art.tags?.includes('#سرمقاله_اصلی') || art.category_fa === 'سرمقاله‌ها')
+          };
+        });
         set({ articles: mappedArticles });
         if (typeof localStorage !== 'undefined') {
           localStorage.setItem('mahdism_articles', JSON.stringify(mappedArticles));

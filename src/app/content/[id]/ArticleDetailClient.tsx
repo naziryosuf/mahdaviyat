@@ -465,6 +465,20 @@ export function ArticleDetailClient({ id, initialArticle }: ArticleDetailClientP
 
             <div className="h-4 w-px bg-[var(--card-border)] mx-1" />
 
+            {article.pdf_url && (
+              <a
+                href={article.pdf_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                download
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1B889A] hover:bg-[#156d7b] text-white text-xs font-bold transition-all shadow-sm active:scale-95 no-print"
+                title="دانلود نسخه PDF مقاله"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">دانلود PDF</span>
+                <span className="sm:hidden">PDF</span>
+              </a>
+            )}
 
             <button
               onClick={handlePrint}
@@ -591,6 +605,31 @@ export function ArticleDetailClient({ id, initialArticle }: ArticleDetailClientP
                 );
               })}
             </div>
+          </div>
+        )}
+
+        {/* DEDICATED PDF DOWNLOAD CARD IF ATTACHED */}
+        {article.pdf_url && (
+          <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#1B889A]/15 to-[var(--bg-color)] border-2 border-[#1B889A]/30 flex flex-wrap items-center justify-between gap-4 no-print shadow-sm">
+            <div className="flex items-center gap-3">
+              <div className="w-11 h-11 rounded-2xl bg-[#1B889A]/20 text-[#1B889A] flex items-center justify-center shrink-0 shadow-xs">
+                <FileText className="w-6 h-6" />
+              </div>
+              <div className="space-y-0.5">
+                <h4 className="font-bold text-sm text-[var(--text-primary)] font-serif-persian">نسخه کامل PDF این مقاله</h4>
+                <p className="text-xs text-[var(--text-secondary)]">می‌توانید نسخه رسمی چاپی و فایل PDF این مقاله را مستقیماً دریافت نمایید.</p>
+              </div>
+            </div>
+            <a
+              href={article.pdf_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              download
+              className="px-4 py-2.5 rounded-xl bg-[#1B889A] hover:bg-[#156d7b] text-white text-xs font-bold transition-all flex items-center gap-2 shadow-md active:scale-95"
+            >
+              <Download className="w-4 h-4" />
+              <span>دانلود مستقیم فایل PDF</span>
+            </a>
           </div>
         )}
 

@@ -16,6 +16,7 @@ export interface Article {
   is_editorial?: boolean;
   audio_url?: string;
   audio_speaker_fa?: string;
+  pdf_url?: string;
   views?: number;
   tags?: string[];
   status?: 'published' | 'pending_approval';
