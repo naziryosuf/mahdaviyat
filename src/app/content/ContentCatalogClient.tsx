@@ -132,7 +132,7 @@ function ContentCatalogInner() {
               {/* ARTICLE COVER IMAGE DISPLAY (STRICT 16:9 HD RATIO & FLUSH ALIGNED EDGES) */}
               {art.image_url && !art.image_url.startsWith('file://') && art.image_url.trim() !== '' && (
                 <Link
-                  href={`/content/${art.id}`}
+                  href={`/content/${art.slug || art.id}`}
                   className="block relative w-full aspect-video overflow-hidden border-b border-[var(--card-border)] bg-slate-900 group/img cursor-pointer shrink-0"
                   title="برای مطالعه مقاله کلیک کنید"
                 >
@@ -164,7 +164,7 @@ function ContentCatalogInner() {
 
                   <div className="space-y-2">
                     <h3 className="text-lg font-bold text-[var(--text-primary)] font-serif-persian group-hover:text-[#1B889A] transition-colors leading-snug">
-                      <Link href={`/content/${art.id}`} className="hover:text-[#1B889A] transition-colors">
+                      <Link href={`/content/${art.slug || art.id}`} className="hover:text-[#1B889A] transition-colors">
                         {art.title_fa}
                       </Link>
                     </h3>
@@ -192,10 +192,10 @@ function ContentCatalogInner() {
 
                 <div className="pt-4 border-t border-[var(--card-border)] flex items-center justify-between">
                   <span className="text-xs text-[var(--text-secondary)] font-serif-persian">
-                    {art.author_name_fa?.includes('،') || art.author_name_fa?.includes(',') || (art.author_name_fa?.match(/@/g) || []).length > 1 ? 'نویسندگان:' : 'نویسنده:'} {art.author_name_fa || 'M. Nazir Yosuf'}
+                    نویسنده: {(art.author_name_fa || 'نذیر یوسفی').replace(/[@#]/g, '').trim()}
                   </span>
                   <Link
-                    href={`/content/${art.id}`}
+                    href={`/content/${art.slug || art.id}`}
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1B889A] hover:gap-2 transition-all"
                   >
                     <span>مطالعه مقاله</span>

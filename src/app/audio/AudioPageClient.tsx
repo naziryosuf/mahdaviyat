@@ -400,13 +400,27 @@ function AudioContent() {
                 <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#1B889A]/10 text-[#1B889A] text-[10px] font-bold border border-[#1B889A]/30">
-                        {aud.category_fa || 'محتوای صوتی'}
-                      </span>
-                      <span className="text-[var(--text-secondary)] font-mono text-[11px] font-bold flex items-center gap-1 dir-ltr">
-                        <Clock className="w-3 h-3 text-[#1B889A]" />
-                        <span>{durationNumeric}</span>
-                      </span>
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#1B889A]/10 text-[#1B889A] text-[10px] font-bold border border-[#1B889A]/30">
+                          {aud.category_fa || 'محتوای شنیداری'}
+                        </span>
+                        {aud.quality && (
+                          <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold border border-emerald-500/20">
+                            کیفیت {aud.quality}
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-2">
+                        {aud.file_size_mb && (
+                          <span className="text-[10px] text-[var(--text-secondary)] font-mono font-bold">
+                            {aud.file_size_mb}
+                          </span>
+                        )}
+                        <span className="text-[var(--text-secondary)] font-mono text-[11px] font-bold flex items-center gap-1 dir-ltr">
+                          <Clock className="w-3 h-3 text-[#1B889A]" />
+                          <span>{durationNumeric}</span>
+                        </span>
+                      </div>
                     </div>
 
                     <h3
@@ -424,7 +438,7 @@ function AudioContent() {
                     )}
 
                     <p className="text-xs text-[var(--text-secondary)] line-clamp-2 leading-relaxed font-serif-persian">
-                      {aud.description_fa || 'محتوای صوتی و پادکست‌های مجله ایدئولوژی مهدویت'}
+                      {aud.description_fa || 'محتوای صوتی و شنیداری مجله ایدئولوژی مهدویت'}
                     </p>
                   </div>
 
@@ -456,22 +470,18 @@ function AudioContent() {
                             playAudio(aud);
                           }
                         }}
-                        className={`px-3 py-1.5 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-all active:scale-95 shadow-xs ${
+                        className={`w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center transition-all active:scale-95 shadow-xs ${
                           isPlayingThis
                             ? 'bg-[#1B889A] text-white shadow-[#1B889A]/30'
                             : 'bg-[#1B889A]/10 text-[#1B889A] hover:bg-[#1B889A] hover:text-white border border-[#1B889A]/30'
                         }`}
+                        title={isPlayingThis ? 'توقف پخش' : 'شنیدن فایل صوتی'}
+                        aria-label={isPlayingThis ? 'توقف' : 'پخش'}
                       >
                         {isPlayingThis ? (
-                          <>
-                            <Pause className="w-3.5 h-3.5 fill-current" />
-                            <span>توقف</span>
-                          </>
+                          <Pause className="w-4 h-4 fill-current" />
                         ) : (
-                          <>
-                            <Play className="w-3.5 h-3.5 fill-current translate-x-0.5" />
-                            <span>شنیدن</span>
-                          </>
+                          <Play className="w-4 h-4 fill-current translate-x-0.5" />
                         )}
                       </button>
                     </div>

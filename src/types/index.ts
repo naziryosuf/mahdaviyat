@@ -89,6 +89,8 @@ export interface AudioItem {
   cover_image: string;
   plays?: number;
   featured?: boolean;
+  quality?: 'عالی' | 'خوب' | 'متوسط' | 'ضعیف' | string;
+  file_size_mb?: string;
   tags?: string[];
   status?: 'published' | 'pending_approval';
   submitted_by_name?: string;

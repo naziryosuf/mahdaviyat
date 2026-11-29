@@ -186,9 +186,21 @@ export const PersistentAudioBar: React.FC = () => {
             <h5 className="text-[11px] sm:text-sm font-extrabold text-[var(--text-primary)] truncate font-serif-persian" title={currentAudio.title_fa}>
               {currentAudio.title_fa}
             </h5>
-            <p className="text-[9px] sm:text-xs text-[var(--text-secondary)] font-medium truncate">
-              {currentAudio.speaker_fa ? `${currentAudio.speaker_fa} • ${currentAudio.category_fa || 'محتوای صوتی'}` : (currentAudio.category_fa || 'محتوای صوتی')}
-            </p>
+            <div className="flex items-center gap-1.5 text-[9px] sm:text-xs text-[var(--text-secondary)] font-medium truncate">
+              <span className="truncate">
+                {currentAudio.speaker_fa ? `${currentAudio.speaker_fa} • ${currentAudio.category_fa || 'محتوای شنیداری'}` : (currentAudio.category_fa || 'محتوای شنیداری')}
+              </span>
+              {currentAudio.quality && (
+                <span className="px-1.5 py-0.2 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold text-[9px] border border-emerald-500/20 shrink-0">
+                  {currentAudio.quality}
+                </span>
+              )}
+              {currentAudio.file_size_mb && (
+                <span className="text-[9px] font-mono text-[var(--text-secondary)] shrink-0 hidden sm:inline">
+                  {currentAudio.file_size_mb}
+                </span>
+              )}
+            </div>
           </div>
         </div>
 

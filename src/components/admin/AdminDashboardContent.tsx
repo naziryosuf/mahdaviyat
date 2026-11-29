@@ -786,6 +786,8 @@ export const AdminDashboardContent: React.FC = () => {
   const [audDesc, setAudDesc] = useState('');
   const [audCategory, setAudCategory] = useState('محتوای صوتی');
   const [audCover, setAudCover] = useState('https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=600&auto=format&fit=crop&q=80');
+  const [audQuality, setAudQuality] = useState<'عالی' | 'خوب' | 'متوسط' | 'ضعیف' | string>('عالی');
+  const [audFileSize, setAudFileSize] = useState<string>('');
   const [audioFile, setAudioFile] = useState<File | null>(null);
   const [audioCoverFile, setAudioCoverFile] = useState<File | null>(null);
 
@@ -793,6 +795,8 @@ export const AdminDashboardContent: React.FC = () => {
     const file = e.target.files?.[0];
     if (file) {
       setAudioFile(file);
+      const sizeMb = (file.size / (1024 * 1024)).toFixed(1) + ' مگابایت';
+      setAudFileSize(sizeMb);
       try {
         const previewUrl = URL.createObjectURL(file);
         setAudUrl(previewUrl);
@@ -831,6 +835,8 @@ export const AdminDashboardContent: React.FC = () => {
     setAudDuration('۱۵ دقیقه');
     setAudDesc('');
     setAudCategory('محتوای صوتی');
+    setAudQuality('عالی');
+    setAudFileSize('');
     setAudCover('https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=600&auto=format&fit=crop&q=80');
     setAudioFile(null);
     setAudioCoverFile(null);
@@ -845,6 +851,8 @@ export const AdminDashboardContent: React.FC = () => {
     setAudDuration(aud.duration_fa);
     setAudDesc(aud.description_fa);
     setAudCategory(aud.category_fa);
+    setAudQuality(aud.quality || 'عالی');
+    setAudFileSize(aud.file_size_mb || '');
     setAudCover(aud.cover_image);
     setAudioFile(null);
     setAudioCoverFile(null);
@@ -855,23 +863,23 @@ export const AdminDashboardContent: React.FC = () => {
     e.preventDefault();
     if (!audTitle.trim()) return;
 
-    setSaveToast({ msg: 'در حال پردازش و ثبت پادکست...', type: 'loading' });
+    setSaveToast({ msg: 'در حال پردازش و ثبت محتوای صوتی...', type: 'loading' });
 
     try {
       let finalAudioUrl = audUrl;
       let finalCoverUrl = audCover;
 
       if (audioCoverFile) {
-        setSaveToast({ msg: 'در حال آپلود کاور پادکست به حافظه ابری Supabase...', type: 'loading' });
+        setSaveToast({ msg: 'در حال آپلود کاور صوتی به حافظه ابری Supabase...', type: 'loading' });
         finalCoverUrl = await uploadMagazineFile(audioCoverFile, 'covers');
       }
 
       if (audioFile) {
-        setSaveToast({ msg: 'در حال آپلود فایل صوتی پادکست به حافظه ابری Supabase (لطفاً منتظر بمانید)...', type: 'loading' });
+        setSaveToast({ msg: 'در حال آپلود فایل صوتی به حافظه ابری Supabase (لطفاً منتظر بمانید)...', type: 'loading' });
         finalAudioUrl = await uploadMagazineFile(audioFile, 'audios');
       }
 
-      setSaveToast({ msg: 'در حال ثبت نهایی اطلاعات پادکست در دیتابیس...', type: 'loading' });
+      setSaveToast({ msg: 'در حال ثبت نهایی اطلاعات صوتی در دیتابیس...', type: 'loading' });
 
       if (editingAud) {
         await updateAudio(editingAud.id, {
@@ -882,8 +890,10 @@ export const AdminDashboardContent: React.FC = () => {
           description_fa: audDesc,
           category_fa: audCategory,
           cover_image: finalCoverUrl,
+          quality: audQuality,
+          file_size_mb: audFileSize,
         });
-        setSaveToast({ msg: '✅ پادکست/فایل صوتی با موفقیت بروزرسانی شد!', type: 'success' });
+        setSaveToast({ msg: '✅ محتوای صوتی با موفقیت بروزرسانی شد!', type: 'success' });
       } else {
         await addAudio({
           title_fa: audTitle,
@@ -894,9 +904,11 @@ export const AdminDashboardContent: React.FC = () => {
           published_at: new Date().toLocaleDateString('fa-IR'),
           category_fa: audCategory,
           cover_image: finalCoverUrl,
+          quality: audQuality,
+          file_size_mb: audFileSize,
           featured: true,
         });
-        setSaveToast({ msg: '✅ پادکست جدید با موفقیت منتشر گردید!', type: 'success' });
+        setSaveToast({ msg: '✅ محتوای صوتی جدید با موفقیت منتشر گردید!', type: 'success' });
       }
       setTimeout(() => setSaveToast(null), 3000);
       setShowAudModal(false);
@@ -1213,6 +1225,74 @@ export const AdminDashboardContent: React.FC = () => {
           )}
         </div>
       )}
+
+      {/* LIVE OVERALL METRICS & STATS BAR (تعداد دانلودها، بازدیدها، و آمار کلی محتوا) */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        {/* Total Views & Visits */}
+        <div className="p-3.5 rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] shadow-xs flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+            <Eye className="w-5 h-5" />
+          </div>
+          <div className="min-w-0">
+            <span className="block text-[11px] text-[var(--text-secondary)] font-bold">کل بازدیدها / مشاهدات:</span>
+            <strong className="text-base sm:text-lg font-bold font-mono text-[var(--text-primary)]">
+              {(articles.reduce((acc, a) => acc + (a.views || 0), 0) + audios.reduce((acc, a) => acc + (a.plays || 0), 0) + videos.reduce((acc, v) => acc + (v.views || 0), 0)).toLocaleString('fa-IR')}
+            </strong>
+          </div>
+        </div>
+
+        {/* Total Magazine Downloads */}
+        <div className="p-3.5 rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] shadow-xs flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+            <Download className="w-5 h-5" />
+          </div>
+          <div className="min-w-0">
+            <span className="block text-[11px] text-[var(--text-secondary)] font-bold">دانلود مجلات (PDF):</span>
+            <strong className="text-base sm:text-lg font-bold font-mono text-indigo-600 dark:text-indigo-400">
+              {magazineIssues.reduce((acc, m) => acc + (m.download_count || 0), 0).toLocaleString('fa-IR')}
+            </strong>
+          </div>
+        </div>
+
+        {/* Articles Count */}
+        <div className="p-3.5 rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] shadow-xs flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-[#1B889A]/15 text-[#1B889A] flex items-center justify-center shrink-0">
+            <FileText className="w-5 h-5" />
+          </div>
+          <div className="min-w-0">
+            <span className="block text-[11px] text-[var(--text-secondary)] font-bold">مجموع مقالات:</span>
+            <strong className="text-base sm:text-lg font-bold font-mono text-[var(--text-primary)]">
+              {articles.length.toLocaleString('fa-IR')}
+            </strong>
+          </div>
+        </div>
+
+        {/* Audio / Listen Count */}
+        <div className="p-3.5 rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] shadow-xs flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+            <Volume2 className="w-5 h-5" />
+          </div>
+          <div className="min-w-0">
+            <span className="block text-[11px] text-[var(--text-secondary)] font-bold">محتوای شنیداری:</span>
+            <strong className="text-base sm:text-lg font-bold font-mono text-[var(--text-primary)]">
+              {audios.length.toLocaleString('fa-IR')}
+            </strong>
+          </div>
+        </div>
+
+        {/* Magazine Issues Count */}
+        <div className="p-3.5 rounded-2xl bg-[var(--card-bg)] border border-[var(--card-border)] shadow-xs flex items-center gap-3 col-span-2 sm:col-span-1">
+          <div className="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+            <Newspaper className="w-5 h-5" />
+          </div>
+          <div className="min-w-0">
+            <span className="block text-[11px] text-[var(--text-secondary)] font-bold">شماره‌های مجله:</span>
+            <strong className="text-base sm:text-lg font-bold font-mono text-[var(--text-primary)]">
+              {magazineIssues.length.toLocaleString('fa-IR')}
+            </strong>
+          </div>
+        </div>
+      </div>
 
       {/* NAVIGATION TABS FILTER BAR */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--card-border)] pb-4">
@@ -2527,6 +2607,41 @@ export const AdminDashboardContent: React.FC = () => {
                   <span>سایز پیشنهادی و استاندارد: ۱۲۸۰ × ۷۲۰ پیکسل (نسبت 16:9 کیفیت HD - تنظیم خودکار و بدون کشیدگی در موبایل و کامپیوتر)</span>
                 </div>
               </div>
+
+              {/* AUDIO QUALITY & FILE SIZE */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-2xl bg-[var(--bg-color)] border border-[var(--card-border)]">
+                <div>
+                  <label className="block font-bold mb-1 text-[var(--text-primary)]">کیفیت فایل صوتی:</label>
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    {(['عالی', 'خوب', 'متوسط', 'ضعیف'] as const).map((q) => (
+                      <button
+                        key={q}
+                        type="button"
+                        onClick={() => setAudQuality(q)}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all border ${
+                          audQuality === q
+                            ? 'bg-[#1B889A] text-white border-[#1B889A] shadow-xs'
+                            : 'bg-[var(--card-bg)] text-[var(--text-secondary)] border-[var(--card-border)] hover:border-[#1B889A]'
+                        }`}
+                      >
+                        {q}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block font-bold mb-1 text-[var(--text-primary)]">حجم فایل صوتی (مگابایت):</label>
+                  <input
+                    type="text"
+                    value={audFileSize}
+                    onChange={(e) => setAudFileSize(e.target.value)}
+                    placeholder="مثلاً: ۱۲.۵ مگابایت"
+                    className="w-full p-2.5 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl font-mono text-center font-bold text-xs"
+                  />
+                </div>
+              </div>
+
               <div>
                 <label className="block font-bold mb-1">توضیحات صوتی:</label>
                 <textarea rows={3} value={audDesc} onChange={e => setAudDesc(e.target.value)} className="w-full p-2.5 bg-[var(--bg-color)] border border-[var(--card-border)] rounded-xl" />

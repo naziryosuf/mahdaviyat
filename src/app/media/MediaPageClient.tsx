@@ -113,7 +113,7 @@ export function MediaPageClient() {
                   صفحه اختصاصی مطالب محتوای صوتی
                 </span>
                 <span className="block text-[11px] text-[var(--text-secondary)]">
-                  دسترسی به تمام پادکست‌ها و نواهای مهدوی
+                  دسترسی به تمام فایل‌های شنیداری و نواهای مهدوی
                 </span>
               </div>
             </div>
@@ -161,7 +161,7 @@ export function MediaPageClient() {
                 : 'bg-[var(--bg-color)] text-[var(--text-secondary)] border border-[var(--card-border)] hover:border-[#1B889A]'
             }`}
           >
-            محتوای صوتی
+            شنیدن (صوت)
           </button>
           <button
             onClick={() => setActiveTab('videos')}

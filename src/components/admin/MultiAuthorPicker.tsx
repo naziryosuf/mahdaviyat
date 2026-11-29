@@ -175,15 +175,10 @@ export const MultiAuthorPicker: React.FC<MultiAuthorPickerProps> = ({
                 >
                   {selected ? (
                     <Check className="w-3.5 h-3.5 text-white shrink-0" />
-                  ) : member.avatar_url && !member.avatar_url.includes('unsplash.com') ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={member.avatar_url} alt="" className="w-4 h-4 rounded-full object-cover shrink-0" />
                   ) : (
-                    <span className="w-4 h-4 rounded-full bg-[#1B889A]/20 text-[#1B889A] flex items-center justify-center text-[10px] font-bold shrink-0">
-                      @
-                    </span>
+                    <span className="w-2 h-2 rounded-xs bg-[#1B889A]/50 shrink-0" />
                   )}
-                  <span>@{member.name_fa}</span>
+                  <span>{member.name_fa}</span>
                 </button>
               );
             })}
@@ -248,21 +243,13 @@ export const MultiAuthorPicker: React.FC<MultiAuthorPickerProps> = ({
                 key={`${item.name}-${index}`}
                 className="p-2.5 rounded-xl bg-[var(--card-bg)] border border-[var(--card-border)] hover:border-[#1B889A]/50 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-xs"
               >
-                {/* Person Name & Number Badge */}
-                <div className="flex items-center gap-2 min-w-[150px] shrink-0">
-                  <span className="w-5 h-5 rounded-full bg-[#1B889A]/15 text-[#1B889A] text-[10px] font-bold flex items-center justify-center shrink-0">
-                    {index + 1}
+                {/* Person Name & Tag Box (No circular badges) */}
+                <div className="flex items-center gap-2 min-w-[150px] shrink-0 bg-[var(--bg-color)] px-2.5 py-1.5 rounded-lg border border-[var(--card-border)]">
+                  <span className="text-[11px] font-mono font-bold text-[#1B889A]">
+                    #{index + 1}
                   </span>
-                  {item.avatar && !item.avatar.includes('unsplash.com') ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={item.avatar} alt="" className="w-6 h-6 rounded-full object-cover shrink-0 border border-[#1B889A]" />
-                  ) : (
-                    <div className="w-6 h-6 rounded-full bg-[#1B889A] text-white flex items-center justify-center text-[10px] font-bold shrink-0">
-                      {item.name.charAt(0)}
-                    </div>
-                  )}
                   <strong className="text-xs font-bold text-[var(--text-primary)] truncate font-serif-persian">
-                    @{item.name}
+                    {item.name}
                   </strong>
                 </div>
 

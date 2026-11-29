@@ -395,7 +395,7 @@ function HomeContent() {
                 <div className="space-y-4">
                   <h3 className="text-sm font-bold text-[#1B889A] flex items-center gap-2 border-b border-[var(--card-border)] pb-2">
                     <Volume2 className="w-4 h-4" />
-                    <span>پادکست‌ها و محتوای صوتی یافته‌شده ({filteredAudios.length})</span>
+                    <span>محتوای صوتی و شنیداری یافته‌شده ({filteredAudios.length})</span>
                   </h3>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -524,10 +524,10 @@ function HomeContent() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {articles.filter(art => art.featured).map(art => (
+                {articles.filter(art => art.featured).slice(0, 3).map(art => (
                   <article key={art.id} className="rounded-2xl bg-[var(--bg-color)] border-2 border-[#1B889A]/40 hover:border-[#1B889A] transition-all duration-300 shadow-sm flex flex-col justify-between overflow-hidden group">
                     {art.image_url && !art.image_url.startsWith('file://') && art.image_url.trim() !== '' && (
-                      <Link href={`/content/${art.id}`} className="block relative w-full aspect-video overflow-hidden border-b border-[var(--card-border)] bg-slate-900 group/img cursor-pointer shrink-0">
+                      <Link href={`/content/${art.slug || art.id}`} className="block relative w-full aspect-video overflow-hidden border-b border-[var(--card-border)] bg-slate-900 group/img cursor-pointer shrink-0">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={art.image_url}
@@ -548,15 +548,15 @@ function HomeContent() {
                         </div>
 
                         <h3 className="text-sm font-bold text-[var(--text-primary)] font-serif-persian group-hover:text-[#1B889A] transition-colors leading-snug">
-                          <Link href={`/content/${art.id}`}>{art.title_fa}</Link>
+                          <Link href={`/content/${art.slug || art.id}`}>{art.title_fa}</Link>
                         </h3>
 
                         <p className="text-xs text-[var(--text-secondary)] line-clamp-2 leading-relaxed">{art.excerpt_fa}</p>
                       </div>
                       
                       <div className="pt-2 border-t border-[var(--card-border)] flex items-center justify-between text-xs text-[var(--text-secondary)]">
-                        <span>{art.author_name_fa?.includes('،') || art.author_name_fa?.includes(',') || (art.author_name_fa?.match(/@/g) || []).length > 1 ? 'نویسندگان:' : 'نویسنده:'} {art.author_name_fa}</span>
-                        <Link href={`/content/${art.id}`} className="text-[#1B889A] font-bold hover:underline flex items-center gap-1 shrink-0">
+                        <span>نویسنده: {art.author_name_fa?.replace(/[@#]/g, '').trim()}</span>
+                        <Link href={`/content/${art.slug || art.id}`} className="text-[#1B889A] font-bold hover:underline flex items-center gap-1 shrink-0">
                           <span>مطالعه</span>
                           <ArrowLeft className="w-3.5 h-3.5" />
                         </Link>
@@ -565,7 +565,7 @@ function HomeContent() {
                   </article>
                 ))}
 
-                {magazineIssues.filter(iss => iss.featured).map(iss => (
+                {magazineIssues.filter(iss => iss.featured).slice(0, 3).map(iss => (
                   <div key={iss.id} className="p-4 rounded-2xl bg-[var(--bg-color)] border-2 border-[#1B889A]/40 hover:border-[#1B889A] transition-all space-y-2.5 shadow-sm overflow-hidden group">
                     {iss.cover_image && !iss.cover_image.startsWith('file://') && iss.cover_image.trim() !== '' && (
                       <Link href="/magazine" className="block relative w-full aspect-video -mx-4 -mt-4 mb-2.5 overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800 border-b border-[var(--card-border)] group/img cursor-pointer flex items-center justify-center">
@@ -600,7 +600,7 @@ function HomeContent() {
                   </div>
                 ))}
 
-                {videos.filter(vid => vid.featured).map(vid => (
+                {videos.filter(vid => vid.featured).slice(0, 3).map(vid => (
                   <div key={vid.id} className="p-4 rounded-2xl bg-[var(--bg-color)] border-2 border-[#1B889A]/40 hover:border-[#1B889A] transition-all space-y-2.5 shadow-sm overflow-hidden group">
                     {vid.thumbnail_url && !vid.thumbnail_url.startsWith('file://') && vid.thumbnail_url.trim() !== '' && (
                       <Link href="/media?tab=videos" className="block relative w-full aspect-video -mx-4 -mt-4 mb-2.5 overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800 border-b border-[var(--card-border)] group/img cursor-pointer flex items-center justify-center">
@@ -630,7 +630,7 @@ function HomeContent() {
                   </div>
                 ))}
 
-                {audios.filter(aud => aud.featured).map(aud => (
+                {audios.filter(aud => aud.featured).slice(0, 3).map(aud => (
                   <div key={aud.id} className="p-4 rounded-2xl bg-[var(--bg-color)] border-2 border-[#1B889A]/40 hover:border-[#1B889A] transition-all space-y-2.5 shadow-sm overflow-hidden group">
                     <div className="flex items-center justify-between text-xs">
                       <span className="w-6 h-6 rounded-full bg-[#1B889A] text-white flex items-center justify-center shadow-xs shrink-0" title="پین‌شده">
@@ -685,10 +685,10 @@ function HomeContent() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {articles.filter(art => art.featured).map(art => (
+                {articles.filter(art => art.featured).slice(0, 3).map(art => (
                   <article key={art.id} className="rounded-2xl bg-[var(--bg-color)] border-2 border-[#1B889A]/40 hover:border-[#1B889A] transition-all duration-300 shadow-sm flex flex-col justify-between overflow-hidden group">
                     {art.image_url && !art.image_url.startsWith('file://') && art.image_url.trim() !== '' && (
-                      <Link href={`/content/${art.id}`} className="block relative w-full aspect-video overflow-hidden border-b border-[var(--card-border)] bg-slate-900 group/img cursor-pointer shrink-0">
+                      <Link href={`/content/${art.slug || art.id}`} className="block relative w-full aspect-video overflow-hidden border-b border-[var(--card-border)] bg-slate-900 group/img cursor-pointer shrink-0">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={art.image_url}
@@ -709,15 +709,15 @@ function HomeContent() {
                         </div>
 
                         <h3 className="text-sm font-bold text-[var(--text-primary)] font-serif-persian group-hover:text-[#1B889A] transition-colors leading-snug">
-                          <Link href={`/content/${art.id}`}>{art.title_fa}</Link>
+                          <Link href={`/content/${art.slug || art.id}`}>{art.title_fa}</Link>
                         </h3>
 
                         <p className="text-xs text-[var(--text-secondary)] line-clamp-2 leading-relaxed">{art.excerpt_fa}</p>
                       </div>
                       
                       <div className="pt-2 border-t border-[var(--card-border)] flex items-center justify-between text-xs text-[var(--text-secondary)]">
-                        <span>{art.author_name_fa?.includes('،') || art.author_name_fa?.includes(',') || (art.author_name_fa?.match(/@/g) || []).length > 1 ? 'نویسندگان:' : 'نویسنده:'} {art.author_name_fa}</span>
-                        <Link href={`/content/${art.id}`} className="text-[#1B889A] font-bold hover:underline flex items-center gap-1 shrink-0">
+                        <span>نویسنده: {art.author_name_fa?.replace(/[@#]/g, '').trim()}</span>
+                        <Link href={`/content/${art.slug || art.id}`} className="text-[#1B889A] font-bold hover:underline flex items-center gap-1 shrink-0">
                           <span>مطالعه</span>
                           <ArrowLeft className="w-3.5 h-3.5" />
                         </Link>
@@ -726,7 +726,7 @@ function HomeContent() {
                   </article>
                 ))}
 
-                {magazineIssues.filter(iss => iss.featured).map(iss => (
+                {magazineIssues.filter(iss => iss.featured).slice(0, 3).map(iss => (
                   <div key={iss.id} className="p-4 rounded-2xl bg-[var(--bg-color)] border-2 border-[#1B889A]/40 hover:border-[#1B889A] transition-all space-y-2.5 shadow-sm">
                     <div className="flex items-center justify-between text-xs">
                       <span className="w-6 h-6 rounded-full bg-[#1B889A] text-white flex items-center justify-center shadow-xs shrink-0" title="پین‌شده">
@@ -748,7 +748,7 @@ function HomeContent() {
                   </div>
                 ))}
 
-                {videos.filter(vid => vid.featured).map(vid => (
+                {videos.filter(vid => vid.featured).slice(0, 3).map(vid => (
                   <div key={vid.id} className="p-4 rounded-2xl bg-[var(--bg-color)] border-2 border-[#1B889A]/40 hover:border-[#1B889A] transition-all space-y-2.5 shadow-sm">
                     <div className="flex items-center justify-between text-xs">
                       <span className="w-6 h-6 rounded-full bg-[#1B889A] text-white flex items-center justify-center shadow-xs shrink-0" title="پین‌شده">
@@ -770,7 +770,7 @@ function HomeContent() {
                   </div>
                 ))}
 
-                {audios.filter(aud => aud.featured).map(aud => (
+                {audios.filter(aud => aud.featured).slice(0, 3).map(aud => (
                   <div key={aud.id} className="p-4 rounded-2xl bg-[var(--bg-color)] border-2 border-[#1B889A]/40 hover:border-[#1B889A] transition-all space-y-2.5 shadow-sm overflow-hidden group">
                     <div className="flex items-center justify-between text-xs">
                       <span className="w-6 h-6 rounded-full bg-[#1B889A] text-white flex items-center justify-center shadow-xs shrink-0" title="پین‌شده">
@@ -834,7 +834,7 @@ function HomeContent() {
                     className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl sm:rounded-3xl hover:border-[#1B889A] transition-all duration-300 shadow-md flex flex-col justify-between overflow-hidden group"
                   >
                     {art.image_url && !art.image_url.startsWith('file://') && art.image_url.trim() !== '' && (
-                      <Link href={`/content/${art.id}`} className="block relative w-full aspect-video overflow-hidden border-b border-[var(--card-border)] bg-slate-900 group/img cursor-pointer shrink-0">
+                      <Link href={`/content/${art.slug || art.id}`} className="block relative w-full aspect-video overflow-hidden border-b border-[var(--card-border)] bg-slate-900 group/img cursor-pointer shrink-0">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={art.image_url}
@@ -858,7 +858,7 @@ function HomeContent() {
                         </div>
 
                         <h3 className="text-base font-bold text-[var(--text-primary)] font-serif-persian leading-snug group-hover:text-[#1B889A] transition-colors">
-                          <Link href={`/content/${art.id}`}>
+                          <Link href={`/content/${art.slug || art.id}`}>
                             {art.title_fa}
                           </Link>
                         </h3>
@@ -869,8 +869,8 @@ function HomeContent() {
                       </div>
 
                       <div className="pt-3 border-t border-[var(--card-border)] flex items-center justify-between text-xs text-[var(--text-secondary)] font-serif-persian">
-                        <span>{art.author_name_fa?.includes('،') || art.author_name_fa?.includes(',') || (art.author_name_fa?.match(/@/g) || []).length > 1 ? 'نویسندگان:' : 'نویسنده:'} <strong className="text-[var(--text-primary)]">{art.author_name_fa}</strong></span>
-                        <Link href={`/content/${art.id}`} className="text-[#1B889A] font-bold hover:underline flex items-center gap-1 shrink-0">
+                        <span>نویسنده: <strong className="text-[var(--text-primary)]">{art.author_name_fa?.replace(/[@#]/g, '').trim()}</strong></span>
+                        <Link href={`/content/${art.slug || art.id}`} className="text-[#1B889A] font-bold hover:underline flex items-center gap-1 shrink-0">
                           <span>مطالعه</span>
                           <ArrowLeft className="w-3.5 h-3.5" />
                         </Link>
@@ -882,7 +882,7 @@ function HomeContent() {
             </section>
           )}
 
-          {/* 3. LATEST PODCASTS SECTION */}
+          {/* 3. LATEST AUDIO SECTION */}
           {audios.length > 0 && (
             <section className="space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--card-border)] pb-3">
@@ -892,7 +892,7 @@ function HomeContent() {
                     <span>صوتی‌های اخیر</span>
                   </h2>
                   <span className="px-2.5 py-0.5 rounded-full bg-[#1B889A]/15 border border-[#1B889A]/30 text-[#1B889A] text-[10px] font-bold shadow-xs">
-                    🎧 شنیداری و پادکست
+                    🎧 محتوای شنیداری
                   </span>
                 </div>
                 <Link
@@ -1033,13 +1033,27 @@ function HomeContent() {
                       <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3">
                         <div className="space-y-2">
                           <div className="flex items-center justify-between text-xs">
-                            <span className="px-2.5 py-0.5 rounded-full bg-[#1B889A]/10 text-[#1B889A] text-[10px] font-bold border border-[#1B889A]/30">
-                              {aud.category_fa || 'محتوای صوتی'}
-                            </span>
-                            <span className="text-[var(--text-secondary)] font-mono text-[11px] font-bold flex items-center gap-1 dir-ltr">
-                              <Clock className="w-3 h-3 text-[#1B889A]" />
-                              <span>{durationNumeric}</span>
-                            </span>
+                            <div className="flex items-center gap-1.5 flex-wrap">
+                              <span className="px-2.5 py-0.5 rounded-full bg-[#1B889A]/10 text-[#1B889A] text-[10px] font-bold border border-[#1B889A]/30">
+                                {aud.category_fa || 'محتوای شنیداری'}
+                              </span>
+                              {aud.quality && (
+                                <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold border border-emerald-500/20">
+                                  کیفیت {aud.quality}
+                                </span>
+                              )}
+                            </div>
+                            <div className="flex items-center gap-2">
+                              {aud.file_size_mb && (
+                                <span className="text-[10px] text-[var(--text-secondary)] font-mono font-bold">
+                                  {aud.file_size_mb}
+                                </span>
+                              )}
+                              <span className="text-[var(--text-secondary)] font-mono text-[11px] font-bold flex items-center gap-1 dir-ltr">
+                                <Clock className="w-3 h-3 text-[#1B889A]" />
+                                <span>{durationNumeric}</span>
+                              </span>
+                            </div>
                           </div>
 
                           <h3
@@ -1057,7 +1071,7 @@ function HomeContent() {
                           )}
 
                           <p className="text-xs text-[var(--text-secondary)] line-clamp-2 leading-relaxed font-serif-persian">
-                            {aud.description_fa || 'محتوای صوتی و پادکست‌های مجله ایدئولوژی مهدویت'}
+                            {aud.description_fa || 'محتوای صوتی و شنیداری مجله ایدئولوژی مهدویت'}
                           </p>
                         </div>
 
@@ -1083,22 +1097,18 @@ function HomeContent() {
                             <button
                               type="button"
                               onClick={() => isPlayingThis ? pauseAudio() : playAudio(aud)}
-                              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-bold text-xs transition-all shadow-xs active:scale-95 ${
+                              className={`w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center transition-all shadow-xs active:scale-95 ${
                                 isPlayingThis 
                                   ? 'bg-[#1B889A] text-white shadow-[#1B889A]/30' 
                                   : 'bg-[#1B889A]/10 text-[#1B889A] hover:bg-[#1B889A] hover:text-white border border-[#1B889A]/30'
                               }`}
+                              title={isPlayingThis ? 'توقف پخش' : 'شنیدن فایل صوتی'}
+                              aria-label={isPlayingThis ? 'توقف' : 'پخش'}
                             >
                               {isPlayingThis ? (
-                                <>
-                                  <Pause className="w-3.5 h-3.5 fill-current" />
-                                  <span>توقف</span>
-                                </>
+                                <Pause className="w-4 h-4 fill-current" />
                               ) : (
-                                <>
-                                  <Play className="w-3.5 h-3.5 fill-current translate-x-[0.5px]" />
-                                  <span>شنیدن</span>
-                                </>
+                                <Play className="w-4 h-4 fill-current translate-x-[0.5px]" />
                               )}
                             </button>
                           </div>
@@ -1270,7 +1280,7 @@ function HomeContent() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {sortedMagazines.map((issue, idx) => {
+                {sortedMagazines.slice(0, 6).map((issue, idx) => {
                   const coverSrc = issue.cover_image && issue.cover_image.trim() !== ''
                     ? issue.cover_image
                     : 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&auto=format&fit=crop&q=80';
