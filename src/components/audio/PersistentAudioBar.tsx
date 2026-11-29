@@ -235,6 +235,22 @@ export const PersistentAudioBar: React.FC = () => {
             {currentTimeFormatted} / {durationFormatted}
           </div>
 
+          {/* DYNAMIC AUDIO WAVEFORM ANIMATION WHILE PLAYING (تسک ۴: صوتی که وقتی پلی می‌شود موج داشته باشد) */}
+          {isPlayingAudio && (
+            <div className="hidden md:flex items-center gap-[2.5px] h-7 px-2.5 bg-[#1B889A]/10 border border-[#1B889A]/30 rounded-xl shrink-0" title="در حال پخش صوتی">
+              {[45, 90, 30, 80, 100, 35, 75, 50, 95, 60, 40, 85].map((h, i) => (
+                <span
+                  key={i}
+                  className="w-[2.5px] rounded-full bg-[#1B889A]"
+                  style={{
+                    height: `${h}%`,
+                    animation: `whatsappWave ${0.45 + (i % 4) * 0.12}s ease-in-out infinite alternate ${(i % 6) * 0.07}s`
+                  }}
+                />
+              ))}
+            </div>
+          )}
+
         </div>
 
         {/* Share Button, Speed Selector, Download Button, Interactive Volume Slider & Close */}

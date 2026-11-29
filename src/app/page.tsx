@@ -30,6 +30,7 @@ import { translations } from '@/data/translations';
 import { KaabaUnityLogo } from '@/components/common/KaabaUnityLogo';
 import { CalligraphyPenTitle } from '@/components/common/CalligraphyPenTitle';
 import { AudioShareModal } from '@/components/audio/AudioShareModal';
+import { EpistemologicalFrameworkSection } from '@/components/common/EpistemologicalFrameworkSection';
 import { AudioItem } from '@/types';
 import { formatDurationNumeric, parseDurationToSeconds, formatRemainingCountdown } from '@/lib/audioUtils';
 
@@ -1356,6 +1357,9 @@ function HomeContent() {
               </div>
             </section>
           )}
+
+          {/* 6. EPISTEMOLOGICAL AND TIME HORIZON FRAMEWORK (تسک ۴: چارچوب معرفت‌شناختی و ابعاد سه‌گانه زمانی) */}
+          <EpistemologicalFrameworkSection />
         </>
       )}
 

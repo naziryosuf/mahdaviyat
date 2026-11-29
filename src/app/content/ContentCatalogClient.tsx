@@ -21,10 +21,43 @@ function ContentCatalogInner() {
     }
   }, [searchParams]);
 
-  const categories = ['همه', 'سرمقاله‌ها', 'مقالات', 'تحلیل‌ها', 'تبصره‌ها', 'اشعار', 'و غیره...'];
+  const categories = [
+    'همه', 
+    'سرمقاله‌ها', 
+    'مقالات', 
+    'آگاهی و شناخت', 
+    'انسان و مسئولیت', 
+    'ابعاد زمانی', 
+    'تحلیل‌ها', 
+    'تبصره‌ها', 
+    'اشعار'
+  ];
 
   const filtered = articles.filter((art) => {
-    const matchesCategory = selectedCategory === 'همه' || art.category_fa === selectedCategory;
+    let matchesCategory = selectedCategory === 'همه' || art.category_fa === selectedCategory;
+    if (selectedCategory === 'آگاهی و شناخت') {
+      matchesCategory = Boolean(
+        art.category_fa?.includes('شناخت') || 
+        art.title_fa?.includes('شناخت') || 
+        art.content_fa?.includes('شناخت') || 
+        art.tags?.some(t => t.includes('شناخت') || t.includes('آگاهی'))
+      );
+    } else if (selectedCategory === 'انسان و مسئولیت') {
+      matchesCategory = Boolean(
+        art.category_fa?.includes('انسان') || 
+        art.title_fa?.includes('انسان') || 
+        art.title_fa?.includes('مسئولیت') || 
+        art.tags?.some(t => t.includes('انسان') || t.includes('مسئولیت') || t.includes('اخلاق'))
+      );
+    } else if (selectedCategory === 'ابعاد زمانی') {
+      matchesCategory = Boolean(
+        art.title_fa?.includes('زمان') || 
+        art.title_fa?.includes('تاریخ') || 
+        art.title_fa?.includes('آینده') || 
+        art.tags?.some(t => t.includes('تاریخ') || t.includes('معاصر') || t.includes('آینده'))
+      );
+    }
+
     const q = searchQuery.trim().toLowerCase().replace(/^#/, '');
     if (!q) return matchesCategory;
     const matchesTitle = art.title_fa.toLowerCase().includes(q);
