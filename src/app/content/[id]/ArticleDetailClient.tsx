@@ -537,7 +537,7 @@ export function ArticleDetailClient({ id, initialArticle }: ArticleDetailClientP
                     @{author.cleanName}
                   </strong>
                   {author.role && (
-                    <span className="text-[#1B889A] font-semibold text-[10px] hidden sm:inline mr-0.5">
+                    <span className="text-[#1B889A] font-semibold text-[10px] inline mr-0.5">
                       ({author.role})
                     </span>
                   )}
