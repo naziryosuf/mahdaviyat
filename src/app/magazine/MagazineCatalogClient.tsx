@@ -308,30 +308,6 @@ function MagazineContentInner() {
                             <span className="sm:hidden">اشتراک‌گذاری</span>
                           </button>
                         </div>
-
-                          <a
-                            href={issue.pdf_url || '/downloads/mahdism_issue_1.pdf'}
-                            download={`مجله_ایدئولوژی_مهدویت_شماره_${issue.issue_number}.pdf`}
-                            target="_blank"
-                            rel="noreferrer"
-                            onClick={() => {
-                              incrementMagazineDownloads(issue.id);
-                            }}
-                            className="flex-1 flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl bg-[var(--bg-color)] hover:bg-[var(--muted-bg)] text-[var(--text-primary)] border border-[var(--card-border)] font-bold text-xs sm:text-sm transition-all active:scale-95"
-                          >
-                            <Download className="w-4 h-4 sm:w-5 sm:h-5 text-[#1B889A]" />
-                            <span>دانلود مجله (PDF)</span>
-                          </a>
-
-                          <button
-                            onClick={() => setSharingIssue(issue)}
-                            title="اشتراک‌گذاری این شماره مجله"
-                            className="px-4 py-3.5 rounded-xl bg-[var(--bg-color)] hover:bg-[#1B889A]/15 text-[var(--text-secondary)] hover:text-[#1B889A] border border-[var(--card-border)] hover:border-[#1B889A]/30 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all active:scale-95"
-                          >
-                            <Share2 className="w-4 h-4 text-[#1B889A]" />
-                            <span className="sm:hidden">اشتراک‌گذاری</span>
-                          </button>
-                        </div>
                       </div>
                     </div>
                   </div>
