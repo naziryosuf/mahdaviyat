@@ -2,8 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ShieldAlert, CheckCircle2, Eye, EyeOff, Wrench, ArrowLeft } from 'lucide-react';
-import { KaabaUnityLogo } from '@/components/common/KaabaUnityLogo';
+import { ShieldAlert, CheckCircle2, Eye, EyeOff, ArrowLeft } from 'lucide-react';
 
 interface SiteAccessLockGateProps {
   onUnlock: () => void;
@@ -74,22 +73,9 @@ export const SiteAccessLockGate: React.FC<SiteAccessLockGateProps> = ({ onUnlock
       >
         
         {/* Header */}
-        <div className="text-center space-y-2.5">
-          <div className="flex justify-center">
-            <KaabaUnityLogo size="md" />
-          </div>
-
-          <h1 className="text-xl sm:text-2xl font-black text-[var(--text-primary)] font-serif-persian tracking-tight">
-            ایدئولوژی مهدویت
-          </h1>
-
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold">
-            <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-            <span>وب‌سایت در دست آماده‌سازی است</span>
-          </div>
-
-          <p className="text-[11px] sm:text-xs text-[var(--text-secondary)] font-serif-persian pt-0.5">
-            دسترسی به سامانه صرفاً برای توسعه‌دهندگان و طراحان مجاز می‌باشد.
+        <div className="text-center pt-1">
+          <p className="text-sm sm:text-base font-bold text-[var(--text-primary)] font-serif-persian leading-relaxed">
+            وبسایت زیر کار است، لطفاً کد مشاهده را وارد کنید.
           </p>
         </div>
 
@@ -113,7 +99,7 @@ export const SiteAccessLockGate: React.FC<SiteAccessLockGateProps> = ({ onUnlock
                 }
               }}
               autoFocus
-              placeholder="رمز عبور..."
+              placeholder="••••"
               className="w-full py-3 pl-10 pr-4 text-center text-base sm:text-lg font-mono font-bold bg-[var(--bg-color)] border border-[var(--card-border)] focus:border-[#1B889A] rounded-2xl text-[var(--text-primary)] tracking-widest focus:outline-none transition-all shadow-inner"
             />
             
@@ -200,10 +186,6 @@ export const SiteAccessLockGate: React.FC<SiteAccessLockGateProps> = ({ onUnlock
           </button>
 
         </form>
-
-        <div className="pt-1 text-center text-[10px] text-[var(--text-secondary)] font-mono">
-          © ۲۰۲۶ ایدئولوژی مهدویت
-        </div>
 
       </motion.div>
     </div>
